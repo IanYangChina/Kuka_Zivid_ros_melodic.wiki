@@ -2,6 +2,12 @@ Welcome to the Zivid_project wiki!
 
 This package is presented as a catkin workspace source. It has the following main dependencies:
 
+#### Hardware
+- Kuka iiwa lbr
+- Zivid one camera
+- Robotiq 2f gripper
+
+#### Software
 - Ubuntu 16.04
 - ROS Kinetic
 - Python 2.7
