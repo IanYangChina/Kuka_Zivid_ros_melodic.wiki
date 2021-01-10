@@ -2,8 +2,6 @@
 
 #### 1. Hardware (Network) connection
 
-Before running any scripts of this package, please check the following steps are completed.
-
 1.1 Zivid camera and the Robotiq gripper should connect to the server via USB.
 
 1.2 Power up Kuka Sunrise, camera and gripper.
