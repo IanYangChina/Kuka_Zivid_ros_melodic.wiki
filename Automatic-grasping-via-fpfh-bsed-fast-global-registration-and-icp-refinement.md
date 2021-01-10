@@ -24,7 +24,9 @@
 1.7 Te test the connection with Sunrise, open a new terminal on Ubuntu and run `roscore`. Then, set the Sunrise Smartpad
 to automatic mode and run the `ROSSmartServo` application. You should see the application successfully running.
 
-*1.8 To return to internet, reconnect the previous net wire, set system to automatic ip and restart network.
+*1.8 The static ip address may need to be changed according to the setup of your own Sunrise Cabinet.
+
+*1.9 To return to internet, reconnect the previous net wire, set system to automatic ip and restart network.
 
 #### 2. Camera driver, build and source the project
 
