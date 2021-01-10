@@ -39,6 +39,12 @@ to the source command if you need to activate multiple catkin workspaces.
 
 2.3 The project contains the robotiq gripper driver, so you don't need to install it from somewhere else.
 
+2.4 Install the following python packages, run `python -m pip install`:
+- Open3D==0.9.0
+- netifaces
+- numpy-quaternion
+- numba==0.47 (numba may need to be installed with `conda install`, not pip)
+
 #### 3. Run the cmd_prompt script
 
 3.1 On a new terminal, run `rosrun grasping_demo command_prompt.py`
