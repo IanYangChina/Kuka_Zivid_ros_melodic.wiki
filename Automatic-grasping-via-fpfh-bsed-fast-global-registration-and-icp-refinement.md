@@ -1,3 +1,5 @@
+### Instruction to use the grasping_demo package.
+
 #### 1. Hardware (Network) connection
 
 Before running any scripts of this package, please check the following steps are completed.
