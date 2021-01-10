@@ -43,7 +43,7 @@ to the source command if you need to activate multiple catkin workspaces.
 - Open3D==0.9.0
 - netifaces
 - numpy-quaternion
-- numba==0.47 (numba may need to be installed with `conda install`, not pip)
+- numba==0.47 (numba is optional, and may need to be installed with `conda install`, not pip)
 
 #### 3. Run the cmd_prompt script
 
