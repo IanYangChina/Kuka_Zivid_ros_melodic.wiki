@@ -69,8 +69,7 @@ By default they are set to used undistorted images, if you would like to calibra
 - `<arg name="marker_size" doc="Size of the ArUco marker used, in meters" value="0.1"/>`
 - `<arg name="marker_id" doc="The ID of the ArUco marker used" value="35"/>`
 
-4.4 Now manually move the Kuka robot in a pose that the marker can be seen by the your camera. Check your hardware connection again, and run 
-`rosrun easy_handeye_calibration calibration_cmd_prompt.py` Carefully follow the prompt.
+4.4 Now manually move the Kuka robot in a pose such that the marker can be seen by the your camera. Check your hardware connection again, and run `rosrun easy_handeye_calibration calibration_cmd_prompt.py`
 
 - The script starts the camera, ArUco pose estimation and a node that keeps calling the capture service of the Zivid camera
 - When you see the camera flashing light, you can open a new terminal and run `rostopic list /aruco_marker/transform` to see the pose estimation result of the marker. If the topic returns nothing, that probably means the marker is not detected. Try move the marker around to a position that it can be detected.
@@ -80,3 +79,29 @@ By default they are set to used undistorted images, if you would like to calibra
 - After you obtain an extrinsic result, save the file and on the terminal that you start the prompt script, press `Ctrl+C` to stop the script.
 - It will move the extrinsic file from the save location used by easy_handeye to ../results.
 
+4.5 After obtain the extrinsics, you can manually fine-tune it.
+
+- This requires you to obtain a reference point cloud of an object with a ground truth grasping pose in the world frame.
+- First, place your object, and run `rosrun easy_handeye_calibration sample_pcd.py`. The point cloud will be saved in ../src/, you can keep capturing till you are satisfied.
+- Second, don't move the object after capturing a point cloud. Now, manually move the Kuka robot to a pose such that it can grasp the object, you need to install a gripper first. We use a robotiq gripper in this package. Record the Cartesian state given by the Kuka SmartPad, it should contain `X Y Z A B C`.
+
+4.6 Now you can start the fine-tuning script.
+
+- `rosrun easy_handeye_calibration extrinsic_fine_tuning_prompt.py`
+- **Carefully follow the prompt texts**
+- You can adjust the point cloud in the world frame by translation and rotation (in Euler angle)
+- The idea is to roughly position the grasping frame above the object, and aligh the table serface with the worksapce bounding box's bottom.
+
+4.7 After fine-tuning, you have 4-5 files:
+
+- A transformation matrix, from the robot base to the camera frame, saved as a .npy (ndarray) file
+- A transformation matrix, from the camera frame to the robot base, saved as a .npy (ndarray) file
+- A transformation matrix, from the robot base to the ee-link of the reference grasping, saved as a .npy (ndarray) file
+- A reference point cloud, being transformed into the world frame using the fine-tuned parameters, saved as a .ply file
+- (Optional) A cropped reference point cloud, being transformed into the world frame using the fine-tuned parameters, saved as a .ply file
+
+4.8 TADA! You may proceed to automatic grasping section!
+
+#### 5. Extra notes
+
+5.1
