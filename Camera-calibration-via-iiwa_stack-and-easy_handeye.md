@@ -76,6 +76,7 @@ By default they are set to used undistorted images, if you would like to calibra
 - At this stage, the script will ask your start the `ROSSmartServo` on the Kuka SmartPad. This is an application provided by [iiwa_stack](https://github.com/IFL-CAMP/iiwa_stack). Start the app and tell the script to go on.
 - Now the script will start the easy_handeye calibration program, visualized by Rviz.
 - Follow the guideline [here](https://github.com/IFL-CAMP/easy_handeye) to finish the extrinsic calibration.
+- You can add a window in the Rviz program by the topic `/aruco_marker/results/image` to view the estimation pose in real-time.
 - After you obtain an extrinsic result, save the file and on the terminal that you start the prompt script, press `Ctrl+C` to stop the script.
 - It will move the extrinsic file from the save location used by easy_handeye to ../results.
 
@@ -87,21 +88,19 @@ By default they are set to used undistorted images, if you would like to calibra
 
 4.6 Now you can start the fine-tuning script.
 
-- `rosrun easy_handeye_calibration extrinsic_fine_tuning_prompt.py`
-- **Carefully follow the prompt texts**
-- You can adjust the point cloud in the world frame by translation and rotation (in Euler angle)
+- `rosrun easy_handeye_calibration extrinsic_fine_tuning_prompt.py`.
+- **Carefully follow the prompt texts**.
+- You can adjust the point cloud in the world frame by translation and rotation (in Euler angle).
 - The idea is to roughly position the grasping frame above the object, and aligh the table serface with the worksapce bounding box's bottom.
 
 4.7 After fine-tuning, you have 4-5 files:
 
-- A transformation matrix, from the robot base to the camera frame, saved as a .npy (ndarray) file
-- A transformation matrix, from the camera frame to the robot base, saved as a .npy (ndarray) file
-- A transformation matrix, from the robot base to the ee-link of the reference grasping, saved as a .npy (ndarray) file
-- A reference point cloud, being transformed into the world frame using the fine-tuned parameters, saved as a .ply file
-- (Optional) A cropped reference point cloud, being transformed into the world frame using the fine-tuned parameters, saved as a .ply file
+- A transformation matrix, from the robot base to the camera frame, saved as a .npy (ndarray) file.
+- A transformation matrix, from the camera frame to the robot base, saved as a .npy (ndarray) file.
+- A transformation matrix, from the robot base to the ee-link of the reference grasping, saved as a .npy (ndarray) file.
+- A reference point cloud, being transformed into the world frame using the fine-tuned parameters, saved as a .ply file.
+- A cropped reference point cloud, being transformed into the world frame using the fine-tuned parameters, saved as a .ply file.
 
-4.8 TADA! You may proceed to automatic grasping section!
+4.8 Copy the point cloud file to `PROJECT_ROOT/src/grasping_demo/src/grasping_demo/reference_grasp`, copy the transformation matrices to `PROJECT_ROOT/src/grasping_demo/src/grasping_demo/transformation_matrices`.
 
-#### 5. Extra notes
-
-5.1
+4.9 TADA! You may proceed to automatic grasping section!
