@@ -35,7 +35,7 @@ to automatic mode and run the `ROSSmartServo` application. You should see the ap
 - [Aruco_ros](https://github.com/pal-robotics/aruco_ros): `sudo apt-get install ros-kinetic-aruco-ros`
 - [OpenCV==3.4.6](https://docs.opencv.org/3.4.6/index.html) This could be a bit tricky, as kinetic ros comes with a built-in OpenCV which is too old (3.3.1) to satisfy the easy_handeye package. It does not support the calibration algorithm. I have used a workaround by deleting the `/opt/ros/kinetic/lib/python2.7/dist-packages/cv2.so`, and build & make install OpenCV from source. Python will look for other cv2.so exists in your PYTHONPATH.
 `
-- Clone, build and source this package
+- Clone, build and source this package. Add `--extend` to the source command if you need to activate multiple catkin workspaces.
 
 #### 3. Intrinsics
 
