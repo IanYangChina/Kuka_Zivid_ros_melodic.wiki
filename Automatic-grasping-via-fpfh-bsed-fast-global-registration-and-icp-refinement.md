@@ -85,3 +85,6 @@ with a ground truth grasping pose. You should have the references if you have go
 
 4.3 Algorithm parameters have been tuned for the experiment object in our lab. It is recommended to re-tune them for
 your own usage (see the python file `src/grasping_demo/src/grasping_demo/pcd_registration.py`).
+
+4.4 If you accept a grasping pose that the robot cannot approaches, the ROSSmartServo will stop. When this happens, shutdown the ROSSmartServo on
+the SmartPad first, and then shutdown the script with `Ctrl+C`. Restart the prompt.
