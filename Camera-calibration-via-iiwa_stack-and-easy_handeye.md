@@ -104,4 +104,4 @@ By default they are set to used undistorted images, if you would like to calibra
 - Copy the point cloud file to `PROJECT_ROOT/src/grasping_demo/src/grasping_demo/reference_grasp`.
 - Copy the transformation matrices to `PROJECT_ROOT/src/grasping_demo/src/grasping_demo/transformation_matrices`.
 
-4.9 TADA! You may proceed to automatic grasping section!
+4.8 TADA! You may proceed to automatic grasping section!
