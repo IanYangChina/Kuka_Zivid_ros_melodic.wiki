@@ -62,6 +62,7 @@ and input `y` on the terminal, and press `enter`.
 
 3.5 Now the script will start a `kuka_controller node` and initialize the robot and gripper. You should see the
 gripper fingers closing and opening, and may see the robot move to a waiting position if it is not already there.
+The initial poses can be modified in the file `PATH_TO_PROJECT_ROOT/src/grasping_demo/nodes/kuka_controller.py`
 
 3.6 Then you will be prompted to start a new grasping trial. Following the prompts on the terminal, you can:
 
