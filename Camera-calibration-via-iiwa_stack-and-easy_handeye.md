@@ -59,7 +59,7 @@ detailed instruction. Roughly you will need to:
 - `<remap from="/image" to="/zivid_camera/color/undistorted_image_color"/>`
 - `<param name="image_is_rectified" value="true"/>`
 
-By default they are set to used undistorted images, if you would like to calibrate extrinsic without intrinsics, change the value to the following lines:
+By default they are set to use undistorted images, if you would like to calibrate extrinsic without intrinsics, change the value to the following lines:
 - `<remap from="/image" to="/zivid_camera/color/image_color"/>`
 - `<param name="image_is_rectified" value="false"/>`
 
